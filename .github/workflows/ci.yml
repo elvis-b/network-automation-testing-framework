@@ -37,7 +37,7 @@ jobs:
   # ===========================================================================
   lint:
     name: Code Quality
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     
     steps:
       - name: Checkout code
@@ -71,7 +71,7 @@ jobs:
   # ===========================================================================
   backend-tests:
     name: Backend Tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: lint
     
     services:
@@ -227,7 +227,7 @@ jobs:
   # ===========================================================================
   ui-tests:
     name: UI Tests (${{ matrix.browser }})
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: backend-tests
     
     strategy:
@@ -391,7 +391,7 @@ jobs:
   # ===========================================================================
   network-tests:
     name: Network Tests (PyATS)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: lint
     if: github.event.inputs.test_scope == 'all' || github.event_name == 'schedule'
     continue-on-error: true  # Don't fail the pipeline if DevNet is unavailable
@@ -432,7 +432,7 @@ jobs:
   # ===========================================================================
   integration-tests:
     name: Integration Tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: [backend-tests, ui-tests]
     if: github.event.inputs.test_scope == 'all' || github.event_name == 'schedule'
     
@@ -551,7 +551,7 @@ jobs:
   # ===========================================================================
   docker-build:
     name: Docker Build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: lint
     
     steps:
@@ -584,7 +584,7 @@ jobs:
   # ===========================================================================
   report:
     name: Test Summary
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: [backend-tests, ui-tests, integration-tests, network-tests]
     if: always()
     
